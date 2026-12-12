@@ -6,19 +6,19 @@
 
 ## 三个客户端，同一个看板
 
-以下截图保留了各客户端的原始界面。项目名称、对话、任务和交付内容均为演示数据。
+以下截图保留了各客户端的界面和标志，用户名称、项目、任务和交付内容均使用演示数据。
 
 ### Antigravity（AGY）
 
-在对话旁打开 MCP App 侧栏，查看 Claude 的交付结果和改动记录。
+在 Antigravity 中调用 `open_ai_team_board` 打开 MCP App 侧栏。即使左侧回到欢迎页，右侧仍可查看 Claude 的交付结果和改动记录。
 
-![Antigravity 的 AI Team 侧栏展示深色主题任务与测试结果](docs/images/agy.png)
+![Antigravity 欢迎页和右侧 AI Team 看板中的深色主题测试结果](docs/images/agy.png)
 
 ### Claude
 
-在 Claude 的内置浏览器打开本地看板，左侧对照会话中的文件改动，右侧查看各模型的任务。
+在 Claude 的内置浏览器打开本地看板。左侧新建会话、选择工作环境时，右侧可以查看各模型的任务和交付结果。
 
-![Claude 会话与右侧网页看板并排展示组件库的主题改动](docs/images/claude.png)
+![Claude 新会话的环境选择器和右侧 AI Team 网页看板](docs/images/claude.png)
 
 ### Codex
 

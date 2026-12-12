@@ -1,0 +1,5 @@
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: example
+    model: gpt-6.1-terra

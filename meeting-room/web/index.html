@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 会议室</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <!-- 左栏：频道列表 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>AI 会议室</span>
+    </div>
+    <button class="btn primary block" id="newRoomBtn">＋ 新建会议</button>
+    <div class="side-label">会议</div>
+    <nav class="channels" id="channels"></nav>
+    <button class="btn block settings-btn" id="settingsBtn">⚙ 设置</button>
+    <div class="side-foot">动脑成员只输出文字；派活群里的动手成员会在工作目录里写文件</div>
+  </aside>
+
+  <!-- 中栏：消息流 -->
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn mobile-only" id="toggleSide" aria-label="会议列表">☰</button>
+      <div class="room-title"><span class="hash">#</span><span id="roomTitle">选择或新建一个会议</span></div>
+      <span class="flow-badge" id="flowBadge"></span>
+      <button class="icon-btn" id="togglePanel" aria-label="详情面板">☷</button>
+    </header>
+    <section class="messages" id="messages">
+      <div class="empty" id="emptyState">
+        <h2>拉一个 AI 群</h2>
+        <p>选一位主持人，它把你的目标拆成任务派给群里的成员，看结果再安排下一步。也可以开固定流程的头脑风暴会。</p>
+        <button class="btn primary" id="emptyNew">新建会议</button>
+      </div>
+    </section>
+    <footer class="composer" id="composer">
+      <div class="phase-line" id="phaseLine"></div>
+      <div class="composer-box">
+        <div class="mention-pop" id="mentionPop" hidden></div>
+        <textarea id="input" rows="1" placeholder="发言…（@ 点名成员，Enter 发送，Shift+Enter 换行）" disabled></textarea>
+        <button class="btn primary" id="sendBtn" disabled>发送</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 右栏：详情 / 成员 / 资料库 -->
+  <aside class="panel" id="panel">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="details" role="tab">详情</button>
+      <button class="tab" data-tab="members" role="tab">成员</button>
+      <button class="tab" data-tab="library" role="tab">资料库</button>
+      <button class="icon-btn mobile-only close-panel" id="closePanel" aria-label="收起">✕</button>
+    </div>
+    <div class="tab-body" id="tab-details"></div>
+    <div class="tab-body" id="tab-members" hidden></div>
+    <div class="tab-body" id="tab-library" hidden></div>
+  </aside>
+</div>
+
+<!-- 新建会议 -->
+<dialog id="newDialog">
+  <form method="dialog" id="newForm" class="dialog">
+    <h3>新建会议</h3>
+    <div class="row">
+      <label>模式
+        <select name="mode">
+          <option value="team" selected>主持人派活（群）</option>
+          <option value="brainstorm">头脑风暴会（固定流程）</option>
+          <option value="chat">自由群聊</option>
+        </select>
+      </label>
+      <label data-for="team">剧本<select name="playbook" id="playbookPick"></select></label>
+      <label data-for="brainstorm">挑刺 + 修订轮数<input name="rounds" type="number" min="1" max="5" value="1"></label>
+    </div>
+    <div class="hint-line" id="modeHint"></div>
+    <label><span id="topicLabel">议题</span><textarea name="topic" rows="3" required></textarea></label>
+    <label>频道名（可选）<input name="title" maxlength="60" placeholder="默认用上面填的内容"></label>
+    <div class="field-label">参会成员（动脑：只输出文字）</div>
+    <div class="member-picks" id="memberPicks"></div>
+    <div class="field-label" data-for="team">动手成员（MCP 桥：会在本群的工作目录里写文件，花对应账号的额度）</div>
+    <div class="member-picks" id="workerPicks" data-for="team"></div>
+    <label><span id="modLabel">主控</span><select name="moderatorId" id="modPick"></select></label>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="cancelNew">取消</button>
+      <button type="submit" class="btn primary" value="ok">创建</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- 设置：模型（参照 DSH 的"设置 → 模型"） -->
+<dialog id="settingsDialog" class="settings">
+  <div class="settings-wrap">
+    <header class="settings-head">
+      <h3>设置</h3>
+      <button class="icon-btn" id="closeSettings" aria-label="关闭">✕</button>
+    </header>
+    <div class="settings-body">
+      <nav class="settings-nav">
+        <button class="settings-nav-item active" data-stab="models">🗄 模型</button>
+        <button class="settings-nav-item" data-stab="members">👥 成员</button>
+      </nav>
+      <section class="settings-main" id="settingsModels">
+        <h4>模型</h4>
+        <p class="settings-sub">填入各服务商的 API 密钥即可使用其模型；Claude、Grok、Codex 通过官方命令行使用订阅账号。密钥只保存在本机 <code>data/secrets.json</code>（权限 600），不会再显示出来，留空表示保留原来的密钥。添加模型的方式参照 DSH。</p>
+        <div id="providerList" class="provider-list"></div>
+      </section>
+      <section class="settings-main" id="settingsMembers" hidden>
+        <h4>成员</h4>
+        <p class="settings-sub">每个成员可以选择服务商、模型和推理强度。这里设置的是默认值；在某个房间里还可以临时覆盖（右栏"成员"标签页），只对这个房间生效。</p>
+        <div class="members-actions"><button class="btn small primary" id="settingsAddMember">＋ 新增成员</button></div>
+        <div id="settingsMemberList" class="provider-list" style="margin-top:10px"></div>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<!-- 成员设置：服务商、模型和推理强度（全局默认值） -->
+<dialog id="memberDialog">
+  <form method="dialog" class="dialog" id="memberForm" autocomplete="off">
+    <div class="dialog-head"><h3 id="memberTitle">成员设置</h3><button type="button" class="icon-btn" id="closeMember" aria-label="关闭">✕</button></div>
+    <div id="memberBody"></div>
+  </form>
+</dialog>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>

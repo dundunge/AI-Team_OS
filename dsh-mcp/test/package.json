@@ -1,0 +1,5 @@
+{
+  "//": "lets `node --test \"AI Team/dsh-mcp/test/\"` (a directory) resolve to all test files (all.mjs)",
+  "type": "module",
+  "main": "all.mjs"
+}

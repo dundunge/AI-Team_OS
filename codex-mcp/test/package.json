@@ -1,0 +1,5 @@
+{
+  "//": "lets `node --test codex-mcp/test/` resolve to the node:test entry",
+  "type": "module",
+  "main": "multiacct.test.mjs"
+}

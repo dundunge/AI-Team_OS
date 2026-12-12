@@ -1,0 +1,5 @@
+{
+  "//": "lets `node --test mcp-jobs/test/` (a directory) resolve to the node:test entry",
+  "type": "module",
+  "main": "jobs.test.mjs"
+}

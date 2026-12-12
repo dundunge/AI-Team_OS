@@ -1,0 +1,21 @@
+#!/bin/sh
+# Open agy on the Gemini API key for one run (when the subscription quota is used up).
+# Only this run: settings.json is not changed, and plain `agy` keeps using your sign-in.
+# Key source, same as the bridges: $GEMINI_API_KEY, or the file $GEMINI_API_KEY_FILE
+# (default ~/.config/ai-team/gemini-api-key). Costs money on the key's billing account.
+#   gemini-mcp/agy-key                      interactive
+#   gemini-mcp/agy-key -p "question" ...    any other agy arguments pass through
+# Checked on agy 1.5.28: --settings '{"modelProvider":"gemini"}' sends the
+# requests to generativelanguage.googleapis.com with the key (a fake key got API_KEY_INVALID).
+# If you pass your own --settings, put modelProvider into it too (only one --settings counts).
+set -e
+if [ -z "$GEMINI_API_KEY" ]; then
+  f="${GEMINI_API_KEY_FILE:-$HOME/.config/ai-team/gemini-api-key}"
+  if [ ! -r "$f" ]; then
+    echo "No Gemini API key: save it to $f (chmod 600) or export GEMINI_API_KEY." >&2
+    exit 1
+  fi
+  GEMINI_API_KEY=$(tr -d ' \r\n' < "$f")
+  export GEMINI_API_KEY
+fi
+exec "${AGY_CLI_PATH:-$HOME/.local/bin/agy}" --settings '{"modelProvider":"gemini"}' "$@"

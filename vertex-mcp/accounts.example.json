@@ -1,0 +1,13 @@
+{
+  "main": {
+    "account": "you@example.com",
+    "project": "your-gcp-project-id",
+    "creditUsd": 100,
+    "creditUntil": "2099-12-31"
+  },
+  "backup": {
+    "account": "backup@example.com",
+    "project": "your-other-project-id",
+    "auto": false
+  }
+}

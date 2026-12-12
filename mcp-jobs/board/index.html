@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 任务看板</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="sidebar">
+    <div class="side-head">
+      <div class="brand"><span class="brand-mark"></span>AI 任务<span class="live-count" id="liveCount" hidden></span></div>
+      <input class="search" id="search" type="search" placeholder="搜任务、桥、模型、项目" autocomplete="off">
+      <div class="seg" id="filter" role="tablist">
+        <button data-f="all" class="on">全部</button>
+        <button data-f="live">进行中</button>
+        <button data-f="bad">失败</button>
+      </div>
+    </div>
+    <nav class="side-list" id="list"><div class="side-empty">正在读任务…</div></nav>
+    <div class="side-foot" id="foot"></div>
+  </aside>
+  <main class="main">
+    <header class="top" id="top">
+      <button class="back" id="back" title="返回列表">‹</button>
+      <div class="top-title" id="topTitle">选一个任务</div>
+      <div class="top-meta" id="topMeta"></div>
+      <button class="btn" id="reveal" hidden>在访达中打开</button>
+    </header>
+    <div class="scroller" id="scroller">
+      <div class="timeline" id="timeline">
+        <div class="placeholder">左边选一个任务，这里显示它的每一步。在跑的任务会自动跟到最新一步。</div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

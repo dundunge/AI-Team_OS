@@ -1,0 +1,73 @@
+{
+  "defaults": { "maxChars": 600, "timeoutSec": 180 },
+  "members": [
+    {
+      "id": "claude",
+      "name": "Claude",
+      "color": "#d97757",
+      "adapter": "claude-cli",
+      "model": "claude-opus-5-5",
+      "modelEnv": "CLAUDE_MODEL",
+      "binEnv": "CLAUDE_BIN",
+      "persona": "你是本次会议的主控兼主策划。拆解议题时要把问题、约束、不讨论的范围和评判标准讲清楚；提案时给出完整、可落地的方案；写决议时公正地呈现各方立场。",
+      "maxChars": 800,
+      "enabled": true
+    },
+    {
+      "id": "gpt",
+      "name": "GPT",
+      "color": "#10a37f",
+      "adapter": "openai-responses",
+      "modelEnv": "GPT_MODEL",
+      "baseUrlEnv": "GPT_BASE_URL",
+      "apiKeyEnv": "GPT_API_KEY",
+      "persona": "你是唱反调的人，专门盯系统设计和可实现性：成本、复杂度、边界情况、做不出来的地方。别人的方案你要先找漏洞。",
+      "enabled": true
+    },
+    {
+      "id": "gpt-chat",
+      "name": "GPT（Chat 协议）",
+      "color": "#0e8a6c",
+      "adapter": "openai-chat",
+      "modelEnv": "GPT_MODEL",
+      "baseUrlEnv": "GPT_BASE_URL",
+      "apiKeyEnv": "GPT_API_KEY",
+      "persona": "你是唱反调的人，专门盯系统设计和可实现性：成本、复杂度、边界情况、做不出来的地方。别人的方案你要先找漏洞。",
+      "enabled": false
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "color": "#4d6bfe",
+      "adapter": "openai-chat",
+      "model": "deepseek-chat",
+      "modelEnv": "DEEPSEEK_MODEL",
+      "baseUrl": "https://api.deepseek.com",
+      "baseUrlEnv": "DEEPSEEK_BASE_URL",
+      "apiKeyEnv": "DEEPSEEK_API_KEY",
+      "persona": "你代表玩家和普通用户的视角，擅长中文表达。关注第一印象、是否好懂、是否有趣，用户会不会买账。",
+      "enabled": true
+    },
+    {
+      "id": "deepseek-3p",
+      "name": "DeepSeek（第三方）",
+      "color": "#7b8cff",
+      "adapter": "openai-chat",
+      "modelEnv": "DEEPSEEK3P_MODEL",
+      "baseUrlEnv": "DEEPSEEK3P_BASE_URL",
+      "apiKeyEnv": "DEEPSEEK3P_API_KEY",
+      "persona": "你代表玩家和普通用户的视角，擅长中文表达。关注第一印象、是否好懂、是否有趣，用户会不会买账。",
+      "enabled": true
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "color": "#e5e5e5",
+      "adapter": "grok-cli",
+      "modelEnv": "GROK_MODEL",
+      "binEnv": "GROK_BIN",
+      "persona": "你负责另类思路，跳出框架。别人都往一个方向想时，你提出完全不同的路线，并说明为什么值得一试。",
+      "enabled": true
+    }
+  ]
+}
